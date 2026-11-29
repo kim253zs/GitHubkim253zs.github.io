@@ -1,0 +1,174 @@
+@charset "UTF-8";
+
+:root {
+  --app-surface: #ffffff;
+  --app-ink: #1e293b;
+  --app-muted: #64748b;
+  --app-accent: #0d6efd;
+  --app-accent-soft: rgba(13, 110, 253, 0.14);
+  --app-border: rgba(13, 110, 253, 0.14);
+  --app-shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.06);
+  --app-shadow-lg: 0 16px 36px rgba(13, 110, 253, 0.14);
+  --app-radius: 16px;
+}
+
+/* ページ全体のベースと背景グラデーション */
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--app-ink);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(13, 110, 253, 0.12), transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(99, 179, 237, 0.2), transparent 45%),
+    linear-gradient(180deg, #eef5ff 0%, #dbeafe 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ナビゲーションバーの微調整 */
+.navbar {
+  box-shadow: 0 4px 16px rgba(13, 110, 253, 0.18);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* メイン領域の見出しと説明文 */
+main h1 {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+
+main p.text-secondary {
+  color: var(--app-muted) !important;
+  font-size: 0.975rem;
+}
+
+/* 入力グループとフォーカス演出 */
+.input-group {
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow-sm);
+}
+
+.input-group .form-control {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-right: none;
+  border-top-left-radius: var(--app-radius);
+  border-bottom-left-radius: var(--app-radius);
+  padding: 0.72rem 1rem;
+  font-size: 1rem;
+  background-color: var(--app-surface);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group .form-control::placeholder {
+  color: #94a3b8;
+}
+
+.input-group .form-control:focus {
+  border-color: var(--app-accent);
+  box-shadow: none;
+  z-index: 2;
+}
+
+.input-group .btn-primary {
+  border-top-right-radius: var(--app-radius);
+  border-bottom-right-radius: var(--app-radius);
+  padding-inline: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group .btn-primary:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 8px 18px rgba(13, 110, 253, 0.28);
+}
+
+.input-group .btn-primary:active {
+  transform: scale(0.98);
+}
+
+.input-group:focus-within {
+  box-shadow: 0 0 0 0.25rem var(--app-accent-soft), var(--app-shadow-sm);
+  border-radius: var(--app-radius);
+}
+
+/* 診断結果カード */
+#result-area.card {
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  overflow: hidden;
+  background-color: var(--app-surface);
+  box-shadow: var(--app-shadow-lg);
+  animation: cardReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+#result-area.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 42px rgba(13, 110, 253, 0.18);
+}
+
+#result-area .card-header {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 1.25rem;
+  border-bottom: none;
+}
+
+#result-area .card-body {
+  padding: 1.4rem 1.35rem;
+}
+
+#result-area .card-text {
+  margin-bottom: 0;
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: var(--app-ink);
+}
+
+/* ツイートボタンエリア */
+#tweet-area {
+  min-height: 28px;
+}
+
+/* 出現アニメーション */
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 画面幅が狭いときの調整 */
+@media (max-width: 575.98px) {
+  main.container {
+    padding-top: 2rem !important;
+  }
+
+  .input-group .form-control {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.95rem;
+  }
+
+  .input-group .btn-primary {
+    padding-inline: 1rem;
+    font-size: 0.95rem;
+  }
+
+  #result-area .card-body {
+    padding: 1.15rem 1rem;
+  }
+
+  #result-area .card-text {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+}
