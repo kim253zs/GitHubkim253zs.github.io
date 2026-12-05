@@ -40,12 +40,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
   revealItems.forEach((item) => revealObserver.observe(item));
 
-  // 3. お詫び画面の二択（「いいえ」がカーソルに近づくたびに逃げる仕掛け）
+  // 3. お詫び画面の二択（「受け入れる」で確実に本編へ、「いいえ」は逃げる）
   const apologyOverlay = document.getElementById('apology-overlay');
   const apologyCard = document.querySelector('.apology-card');
   const acceptBtn = document.getElementById('accept-apology-btn');
   const rejectBtn = document.getElementById('reject-apology-btn');
   const rejectHint = document.getElementById('reject-hint');
+
+  const openPortfolio = (event) => {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    if (apologyOverlay) {
+      apologyOverlay.classList.add('is-hidden');
+      apologyOverlay.style.display = 'none';
+    }
+    document.body.classList.remove('is-apology-active');
+    startTyping();
+  };
+
+  if (acceptBtn) {
+    acceptBtn.style.position = 'relative';
+    acceptBtn.style.zIndex = '5';
+    acceptBtn.addEventListener('click', openPortfolio);
+  }
 
   let offsetX = 0;
   let offsetY = 0;
@@ -61,6 +80,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const fleeFromCursor = (clientX, clientY, event) => {
     if (!rejectBtn || !apologyCard) return;
+    if (event && (event.target === acceptBtn || acceptBtn?.contains(event.target))) {
+      return;
+    }
 
     const now = Date.now();
     if (now - lastDodgeTime < 90) return;
@@ -87,7 +109,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     lastDodgeTime = now;
 
-    // カーソルと反対方向へ逃げるベクトルを計算（近づきすぎているときはランダム角度も混ぜる）
     let moveAngle = Math.atan2(dy, dx);
     if (distance < 12) {
       moveAngle = Math.random() * Math.PI * 2;
@@ -99,7 +120,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let nextX = offsetX + Math.cos(moveAngle) * step;
     let nextY = offsetY + Math.sin(moveAngle) * step;
 
-    // apology-card 内に収まるように可動域を制限
     const baseLeft = btnRect.left - offsetX;
     const baseTop = btnRect.top - offsetY;
     const padding = 16;
@@ -112,7 +132,6 @@ document.addEventListener('DOMContentLoaded', () => {
     nextX = Math.max(minX, Math.min(maxX, nextX));
     nextY = Math.max(minY, Math.min(maxY, nextY));
 
-    // 端につまってほとんど動けない場合は中央付近へ跳ぶ
     if (Math.hypot(nextX - offsetX, nextY - offsetY) < 25) {
       nextX = (minX + maxX) * (0.25 + Math.random() * 0.5);
       nextY = (minY + maxY) * (0.25 + Math.random() * 0.5);
@@ -153,16 +172,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const rect = rejectBtn.getBoundingClientRect();
       fleeFromCursor(rect.left + rect.width / 2, rect.top + rect.height / 2, e);
     });
-  }
-
-  if (apologyOverlay && acceptBtn) {
-    acceptBtn.addEventListener('click', () => {
-      apologyOverlay.classList.add('is-hidden');
-      document.body.classList.remove('is-apology-active');
-      startTyping();
-    });
-  } else {
-    startTyping();
   }
 
   // 4. スクロール位置に応じたナビゲーションハイライト & トップへ戻るボタン
