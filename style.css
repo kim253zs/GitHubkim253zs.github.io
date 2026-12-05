@@ -7,7 +7,6 @@
   --app-accent: #0d6efd;
   --app-accent-soft: rgba(13, 110, 253, 0.14);
   --app-border: rgba(13, 110, 253, 0.14);
-  --app-shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.06);
   --app-shadow-lg: 0 16px 36px rgba(13, 110, 253, 0.14);
   --app-radius: 16px;
 }
@@ -16,7 +15,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* ページ全体のベースと背景グラデーション */
 body {
   min-height: 100vh;
   margin: 0;
@@ -28,9 +26,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ナビゲーションバーの微調整 */
+/* ナビゲーションバー */
 .navbar {
   box-shadow: 0 4px 16px rgba(13, 110, 253, 0.18);
+  backdrop-filter: blur(6px);
 }
 
 .navbar-brand {
@@ -39,19 +38,120 @@ body {
 }
 
 .nav-link {
+  position: relative;
   font-weight: 500;
+  transition: color 0.2s ease, opacity 0.2s ease;
 }
 
-/* メイン領域の見出しと説明文 */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* イコライザー風アニメーション */
+.equalizer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+.equalizer span {
+  display: block;
+  width: 3px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  animation: eqPulse 1s ease-in-out infinite;
+}
+
+.equalizer span:nth-child(1) {
+  height: 6px;
+  animation-delay: 0s;
+}
+
+.equalizer span:nth-child(2) {
+  height: 14px;
+  animation-delay: 0.2s;
+}
+
+.equalizer span:nth-child(3) {
+  height: 9px;
+  animation-delay: 0.4s;
+}
+
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* トップ導入エリアとタイピングカーソル */
+.hero-box {
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--app-radius);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--app-border);
+  box-shadow: 0 10px 28px rgba(13, 110, 253, 0.08);
+}
+
 main h1 {
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   line-height: 1.35;
 }
 
-main p.text-secondary {
+.typing-text {
+  min-height: 1.6em;
   color: var(--app-muted) !important;
-  font-size: 0.975rem;
+  font-size: 0.98rem;
+}
+
+.typing-text::after {
+  content: "|";
+  margin-left: 2px;
+  color: var(--app-accent);
+  animation: cursorBlink 0.85s steps(1) infinite;
+}
+
+.typing-text.done::after {
+  display: none;
+}
+
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+/* スクロール出現アニメーション */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  scroll-margin-top: 80px;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ポートフォリオカード */
@@ -61,13 +161,12 @@ main p.text-secondary {
   overflow: hidden;
   background-color: var(--app-surface);
   box-shadow: var(--app-shadow-lg);
-  animation: cardReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .portfolio-card.card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 22px 42px rgba(13, 110, 253, 0.18);
+  transform: translateY(-4px);
+  box-shadow: 0 22px 42px rgba(13, 110, 253, 0.2);
 }
 
 .portfolio-card .card-header {
@@ -129,22 +228,35 @@ main p.text-secondary {
   color: var(--app-ink);
 }
 
-/* 出現アニメーション */
-@keyframes cardReveal {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.99);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+/* トップへ戻るボタン */
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(13, 110, 253, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  z-index: 1000;
 }
 
-/* 画面幅が狭いときの調整 */
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
 @media (max-width: 575.98px) {
   main.container {
     padding-top: 2rem !important;
+  }
+
+  .hero-box {
+    padding: 1.15rem 1.2rem;
   }
 
   .portfolio-card .card-body {
