@@ -1,8 +1,13 @@
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. タイピング風アニメーション（お詫びを受け入れたあとに開始）
+  const apologyOverlay = document.getElementById('apology-overlay');
+  const acceptBtn = document.getElementById('accept-apology-btn');
+  const rejectBtn = document.getElementById('reject-apology-btn');
+  const rejectHint = document.getElementById('reject-hint');
+  const apologyCard = document.querySelector('.apology-card');
   const typingTarget = document.getElementById('typing-target');
+
   let typingStarted = false;
 
   const startTyping = () => {
@@ -22,50 +27,38 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 35);
   };
 
-  // 2. カードのふわっと表示（IntersectionObserver）
-  const revealItems = document.querySelectorAll('.reveal-item');
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            entry.target.classList.add('is-visible');
-          }, i * 100);
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-
-  revealItems.forEach((item) => revealObserver.observe(item));
-
-  // 3. お詫び画面の二択（「受け入れる」で確実に本編へ、「いいえ」は逃げる）
-  const apologyOverlay = document.getElementById('apology-overlay');
-  const apologyCard = document.querySelector('.apology-card');
-  const acceptBtn = document.getElementById('accept-apology-btn');
-  const rejectBtn = document.getElementById('reject-apology-btn');
-  const rejectHint = document.getElementById('reject-hint');
-
-  const openPortfolio = (event) => {
+  // 受け入れる処理（最優先で確実にオーバーレイを消す）
+  const closeApology = (event) => {
     if (event) {
       event.preventDefault();
       event.stopPropagation();
     }
+
     if (apologyOverlay) {
       apologyOverlay.classList.add('is-hidden');
-      apologyOverlay.style.display = 'none';
+      apologyOverlay.style.setProperty('display', 'none', 'important');
     }
+
     document.body.classList.remove('is-apology-active');
+    document.body.style.overflow = 'auto';
+
+    // 初期状態で隠れているカードがあれば表示する
+    document.querySelectorAll('.reveal-item').forEach((item) => {
+      item.classList.add('is-visible');
+    });
+
     startTyping();
   };
 
   if (acceptBtn) {
+    acceptBtn.disabled = false;
+    acceptBtn.style.pointerEvents = 'auto';
     acceptBtn.style.position = 'relative';
-    acceptBtn.style.zIndex = '5';
-    acceptBtn.addEventListener('click', openPortfolio);
+    acceptBtn.style.zIndex = '20';
+    acceptBtn.addEventListener('click', closeApology);
   }
 
+  // 「いいえ」がカーソルに近づくと逃げる処理
   let offsetX = 0;
   let offsetY = 0;
   let dodgeCount = 0;
@@ -174,8 +167,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. スクロール位置に応じたナビゲーションハイライト & トップへ戻るボタン
+  // ナビゲーションハイライト & トップへ戻るボタン
   const navLinks = document.querySelectorAll('.nav-link');
+  const revealItems = document.querySelectorAll('.reveal-item');
   const backToTopBtn = document.getElementById('back-to-top');
 
   window.addEventListener('scroll', () => {
