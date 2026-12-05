@@ -16,7 +16,36 @@
     <link rel="stylesheet" href="style.css">
     <title>KIMのポートフォリオ</title>
   </head>
-  <body class="bg-primary-subtle">
+  <body class="bg-primary-subtle is-apology-active">
+    <!-- 最初に表示されるお詫び画面 -->
+    <div id="apology-overlay" class="apology-overlay" role="dialog" aria-modal="true" aria-labelledby="apology-title">
+      <div class="apology-card">
+        <div class="apology-badge">お詫び</div>
+        <h1 id="apology-title" class="h3 mb-3">お詫びとお願い</h1>
+        <p class="apology-text">
+          制作物として「あなたのいいところ診断」を提出してしまい、本来作成すべきポートフォリオを仕上げていなかったことを深くお詫び申し上げます。<br>
+          完全にしくじってしまいました。これから本題のポートフォリオを作成して表示いたしますので、この謝罪を受け入れていただけますでしょうか？
+        </p>
+        <p class="apology-signature mb-4">KIM</p>
+
+        <div class="apology-choices" id="apology-choices">
+          <button id="accept-apology-btn" class="btn btn-primary px-4 py-2 fw-bold" type="button">
+            受け入れる
+          </button>
+          <button
+            id="reject-apology-btn"
+            class="btn btn-outline-secondary px-4 py-2 reject-btn"
+            type="button"
+            tabindex="-1"
+            aria-disabled="true"
+          >
+            いいえ
+          </button>
+        </div>
+        <p id="reject-hint" class="reject-hint mt-3 mb-0" aria-live="polite"></p>
+      </div>
+    </div>
+
     <header class="sticky-top">
       <nav class="navbar navbar-expand-sm bg-primary" data-bs-theme="dark">
         <div class="container">
@@ -38,7 +67,7 @@
 
     <main class="container pt-5 pb-5">
       <section class="hero-box mb-4">
-        <h1 class="h2 mb-2">KIM</h1>
+        <h2 class="h2 mb-2">KIM</h2>
         <p
           class="text-secondary mb-0 typing-text"
           id="typing-target"
@@ -113,6 +142,21 @@
               <ul class="portfolio-list mb-0">
                 <li><a href="https://zen.ac.jp/" target="_blank" rel="noopener noreferrer">ZEN大学</a></li>
                 <li><a href="https://miike.fku.ed.jp/" target="_blank" rel="noopener noreferrer">福岡県立三池高等学校</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 reveal-item" id="development-notes">
+          <div class="card portfolio-card h-100">
+            <div class="card-header text-bg-primary">Implementation Notes</div>
+            <div class="card-body">
+              <p class="card-text">
+                レイアウトの骨組みや基本スタイルは自分で組み立てつつ、動きのある演出や座標計算・画面監視などの複雑な処理はAIと対話しながら実装・調整しました。
+              </p>
+              <ul class="portfolio-list mt-3 mb-0">
+                <li><strong>使用した主な関数・API</strong>：<code>DOMContentLoaded</code>、<code>setInterval</code> / <code>clearInterval</code>（タイピング表示）、<code>IntersectionObserver</code>（スクロール出現）、<code>Math.hypot</code> / <code>Math.atan2</code>（逃げる軌道計算）、<code>window.scrollTo</code>（スムーズスクロール）など。</li>
+                <li><strong>AIに頼ったポイント</strong>：画面監視によるフェードイン制御や、カーソルとの距離・角度から「いいえ」ボタンの逃げる座標を算出して枠内に収める処理は、AIの力を借りながら試行錯誤して形にしました。</li>
               </ul>
             </div>
           </div>
