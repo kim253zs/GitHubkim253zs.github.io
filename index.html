@@ -16,30 +16,37 @@
     <title>KIMのポートフォリオ</title>
   </head>
   <body class="bg-primary-subtle">
-    <header>
+    <header class="sticky-top">
       <nav class="navbar navbar-expand-sm bg-primary" data-bs-theme="dark">
         <div class="container">
-          <a class="navbar-brand" href="#">KIMのポートフォリオ</a>
+          <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+            <span>KIMのポートフォリオ</span>
+            <span class="equalizer" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+          </a>
           <ul class="navbar-nav ms-auto flex-row gap-3">
             <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
             <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
             <li class="nav-item"><a class="nav-link" href="#works">Works</a></li>
-            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Links</a></li>
           </ul>
         </div>
       </nav>
     </header>
 
     <main class="container pt-5 pb-5">
-      <section class="mb-4">
+      <section class="hero-box mb-4">
         <h1 class="h2 mb-2">KIM</h1>
-        <p class="text-secondary mb-0">
-          福岡県福岡育ち。Web開発やクリエイティブコーディングを学びながら、自分のペースで制作を続けています。
-        </p>
+        <p
+          class="text-secondary mb-0 typing-text"
+          id="typing-target"
+          data-text="福岡県福岡育ち。Web開発やクリエイティブコーディングを学びながら、自分のペースで制作を続けています。"
+        ></p>
       </section>
 
       <div class="row g-4">
-        <div class="col-lg-6" id="about">
+        <div class="col-lg-6 reveal-item" id="about">
           <div class="card portfolio-card h-100">
             <div class="card-header text-bg-primary">About</div>
             <div class="card-body">
@@ -51,6 +58,8 @@
               <ul class="portfolio-list mt-3 mb-0">
                 <li>ハンドルネーム：KIM</li>
                 <li>出身：福岡県福岡育ち（5月21日生まれ・おうし座）</li>
+                <li>在籍：ZEN大学</li>
+                <li>出身校：福岡県立三池高等学校</li>
                 <li>好きなこと：ギター・ベースの演奏</li>
                 <li>意識していること：焦ったときほど一度立ち止まり、周囲に目を向けること</li>
               </ul>
@@ -58,7 +67,7 @@
           </div>
         </div>
 
-        <div class="col-lg-6" id="skills">
+        <div class="col-lg-6 reveal-item" id="skills">
           <div class="card portfolio-card h-100">
             <div class="card-header text-bg-primary">Skills &amp; Learning</div>
             <div class="card-body">
@@ -84,11 +93,10 @@
           </div>
         </div>
 
-        <div class="col-lg-6" id="works">
+        <div class="col-lg-6 reveal-item" id="works">
           <div class="card portfolio-card h-100">
             <div class="card-header text-bg-primary">Works</div>
             <div class="card-body">
-              <p class="card-text">これまでに制作・公開したWebページや作品です。</p>
               <ul class="portfolio-list mb-0">
                 <li><a href="https://kim253zs.github.io/" target="_blank" rel="noopener noreferrer">GitHub Pages 公開サイト</a></li>
                 <li><a href="https://github.com/kim253zs" target="_blank" rel="noopener noreferrer">GitHub プロフィール（kim253zs）</a></li>
@@ -97,14 +105,13 @@
           </div>
         </div>
 
-        <div class="col-lg-6" id="contact">
+        <div class="col-lg-6 reveal-item" id="contact">
           <div class="card portfolio-card h-100">
-            <div class="card-header text-bg-primary">Contact</div>
+            <div class="card-header text-bg-primary">Links</div>
             <div class="card-body">
-              <p class="card-text">制作コードや活動記録はこちらからもご覧いただけます。</p>
               <ul class="portfolio-list mb-0">
-                <li><a href="https://github.com/kim253zs" target="_blank" rel="noopener noreferrer">GitHub（@kim253zs）</a></li>
-                <li><a href="https://openprocessing.org/" target="_blank" rel="noopener noreferrer">OpenProcessing</a></li>
+                <li><a href="https://zen.ac.jp/" target="_blank" rel="noopener noreferrer">ZEN大学</a></li>
+                <li><a href="https://miike.fku.ed.jp/" target="_blank" rel="noopener noreferrer">福岡県立三池高等学校</a></li>
               </ul>
             </div>
           </div>
@@ -112,8 +119,14 @@
       </div>
     </main>
 
+    <button id="back-to-top" class="btn btn-primary back-to-top" type="button" aria-label="ページ上部へ戻る">
+      ▲
+    </button>
+
     <footer class="container pb-4 text-center text-secondary small">
       <p class="mb-0">&copy; 2026 KIM</p>
     </footer>
+
+    <script src="script.js"></script>
   </body>
 </html>
