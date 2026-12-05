@@ -12,6 +12,10 @@
   --app-radius: 16px;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 /* ページ全体のベースと背景グラデーション */
 body {
   min-height: 100vh;
@@ -34,6 +38,10 @@ body {
   letter-spacing: 0.04em;
 }
 
+.nav-link {
+  font-weight: 500;
+}
+
 /* メイン領域の見出しと説明文 */
 main h1 {
   font-weight: 700;
@@ -46,58 +54,8 @@ main p.text-secondary {
   font-size: 0.975rem;
 }
 
-/* 入力グループとフォーカス演出 */
-.input-group {
-  border-radius: var(--app-radius);
-  box-shadow: var(--app-shadow-sm);
-}
-
-.input-group .form-control {
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  border-right: none;
-  border-top-left-radius: var(--app-radius);
-  border-bottom-left-radius: var(--app-radius);
-  padding: 0.72rem 1rem;
-  font-size: 1rem;
-  background-color: var(--app-surface);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.input-group .form-control::placeholder {
-  color: #94a3b8;
-}
-
-.input-group .form-control:focus {
-  border-color: var(--app-accent);
-  box-shadow: none;
-  z-index: 2;
-}
-
-.input-group .btn-primary {
-  border-top-right-radius: var(--app-radius);
-  border-bottom-right-radius: var(--app-radius);
-  padding-inline: 1.35rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
-}
-
-.input-group .btn-primary:hover {
-  filter: brightness(1.04);
-  box-shadow: 0 8px 18px rgba(13, 110, 253, 0.28);
-}
-
-.input-group .btn-primary:active {
-  transform: scale(0.98);
-}
-
-.input-group:focus-within {
-  box-shadow: 0 0 0 0.25rem var(--app-accent-soft), var(--app-shadow-sm);
-  border-radius: var(--app-radius);
-}
-
-/* 診断結果カード */
-#result-area.card {
+/* ポートフォリオカード */
+.portfolio-card.card {
   border: 1px solid var(--app-border);
   border-radius: var(--app-radius);
   overflow: hidden;
@@ -107,32 +65,68 @@ main p.text-secondary {
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
-#result-area.card:hover {
+.portfolio-card.card:hover {
   transform: translateY(-3px);
   box-shadow: 0 22px 42px rgba(13, 110, 253, 0.18);
 }
 
-#result-area .card-header {
+.portfolio-card .card-header {
   font-weight: 700;
   letter-spacing: 0.05em;
   padding: 0.75rem 1.25rem;
   border-bottom: none;
 }
 
-#result-area .card-body {
-  padding: 1.4rem 1.35rem;
+.portfolio-card .card-body {
+  padding: 1.35rem;
 }
 
-#result-area .card-text {
-  margin-bottom: 0;
-  font-size: 1.08rem;
-  line-height: 1.85;
+.portfolio-card .card-text {
+  font-size: 1rem;
+  line-height: 1.8;
   color: var(--app-ink);
 }
 
-/* ツイートボタンエリア */
-#tweet-area {
-  min-height: 28px;
+/* リストとリンク */
+.portfolio-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.portfolio-list li {
+  position: relative;
+  padding-left: 1.35rem;
+  line-height: 1.8;
+}
+
+.portfolio-list li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--app-accent);
+  font-weight: 700;
+}
+
+.portfolio-card a {
+  color: var(--app-accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.portfolio-card a:hover {
+  text-decoration: underline;
+}
+
+/* スキル表 */
+.portfolio-table th {
+  width: 34%;
+  background-color: rgba(13, 110, 253, 0.06);
+  color: var(--app-ink);
+  font-weight: 600;
+}
+
+.portfolio-table td {
+  color: var(--app-ink);
 }
 
 /* 出現アニメーション */
@@ -153,22 +147,12 @@ main p.text-secondary {
     padding-top: 2rem !important;
   }
 
-  .input-group .form-control {
-    padding: 0.65rem 0.85rem;
-    font-size: 0.95rem;
+  .portfolio-card .card-body {
+    padding: 1.1rem 1rem;
   }
 
-  .input-group .btn-primary {
-    padding-inline: 1rem;
-    font-size: 0.95rem;
-  }
-
-  #result-area .card-body {
-    padding: 1.15rem 1rem;
-  }
-
-  #result-area .card-text {
-    font-size: 1rem;
+  .portfolio-card .card-text {
+    font-size: 0.96rem;
     line-height: 1.75;
   }
 }
