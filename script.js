@@ -1,9 +1,14 @@
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. タイピング風アニメーション
+  // 1. タイピング風アニメーション（お詫びを受け入れたあとに開始）
   const typingTarget = document.getElementById('typing-target');
-  if (typingTarget) {
+  let typingStarted = false;
+
+  const startTyping = () => {
+    if (typingStarted || !typingTarget) return;
+    typingStarted = true;
+
     const fullText = typingTarget.dataset.text || '';
     let index = 0;
 
@@ -15,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
         typingTarget.classList.add('done');
       }
     }, 35);
-  }
+  };
 
   // 2. カードのふわっと表示（IntersectionObserver）
   const revealItems = document.querySelectorAll('.reveal-item');
@@ -35,7 +40,132 @@ document.addEventListener('DOMContentLoaded', () => {
 
   revealItems.forEach((item) => revealObserver.observe(item));
 
-  // 3. スクロール位置に応じたナビゲーションハイライト & トップへ戻るボタン
+  // 3. お詫び画面の二択（「いいえ」がカーソルに近づくたびに逃げる仕掛け）
+  const apologyOverlay = document.getElementById('apology-overlay');
+  const apologyCard = document.querySelector('.apology-card');
+  const acceptBtn = document.getElementById('accept-apology-btn');
+  const rejectBtn = document.getElementById('reject-apology-btn');
+  const rejectHint = document.getElementById('reject-hint');
+
+  let offsetX = 0;
+  let offsetY = 0;
+  let dodgeCount = 0;
+  let lastDodgeTime = 0;
+
+  const dodgeMessages = [
+    'あっ、逃げた！',
+    '「いいえ」は捕まりません…！',
+    'しくじり分を返すので、「受け入れる」を押してください…！',
+    'こっちには来られません！'
+  ];
+
+  const fleeFromCursor = (clientX, clientY, event) => {
+    if (!rejectBtn || !apologyCard) return;
+
+    const now = Date.now();
+    if (now - lastDodgeTime < 90) return;
+
+    const btnRect = rejectBtn.getBoundingClientRect();
+    const cardRect = apologyCard.getBoundingClientRect();
+
+    const btnCenterX = btnRect.left + btnRect.width / 2;
+    const btnCenterY = btnRect.top + btnRect.height / 2;
+
+    const dx = btnCenterX - clientX;
+    const dy = btnCenterY - clientY;
+    const distance = Math.hypot(dx, dy);
+
+    const triggerRadius = 90;
+    if (distance > triggerRadius && event?.type !== 'pointerdown' && event?.type !== 'click') {
+      return;
+    }
+
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    lastDodgeTime = now;
+
+    // カーソルと反対方向へ逃げるベクトルを計算（近づきすぎているときはランダム角度も混ぜる）
+    let moveAngle = Math.atan2(dy, dx);
+    if (distance < 12) {
+      moveAngle = Math.random() * Math.PI * 2;
+    } else {
+      moveAngle += (Math.random() - 0.5) * 0.9;
+    }
+
+    const step = 85 + Math.random() * 45;
+    let nextX = offsetX + Math.cos(moveAngle) * step;
+    let nextY = offsetY + Math.sin(moveAngle) * step;
+
+    // apology-card 内に収まるように可動域を制限
+    const baseLeft = btnRect.left - offsetX;
+    const baseTop = btnRect.top - offsetY;
+    const padding = 16;
+
+    const minX = cardRect.left + padding - baseLeft;
+    const maxX = cardRect.right - padding - btnRect.width - baseLeft;
+    const minY = cardRect.top + padding - baseTop;
+    const maxY = cardRect.bottom - padding - btnRect.height - baseTop;
+
+    nextX = Math.max(minX, Math.min(maxX, nextX));
+    nextY = Math.max(minY, Math.min(maxY, nextY));
+
+    // 端につまってほとんど動けない場合は中央付近へ跳ぶ
+    if (Math.hypot(nextX - offsetX, nextY - offsetY) < 25) {
+      nextX = (minX + maxX) * (0.25 + Math.random() * 0.5);
+      nextY = (minY + maxY) * (0.25 + Math.random() * 0.5);
+    }
+
+    offsetX = nextX;
+    offsetY = nextY;
+
+    rejectBtn.style.transition = 'transform 0.14s cubic-bezier(0.22, 1, 0.36, 1)';
+    rejectBtn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+
+    if (rejectHint) {
+      rejectHint.textContent = dodgeMessages[dodgeCount % dodgeMessages.length];
+    }
+    dodgeCount += 1;
+  };
+
+  if (apologyOverlay && rejectBtn) {
+    apologyOverlay.addEventListener('pointermove', (e) => {
+      fleeFromCursor(e.clientX, e.clientY, e);
+    });
+
+    rejectBtn.addEventListener('pointerenter', (e) => {
+      fleeFromCursor(e.clientX, e.clientY, e);
+    });
+
+    rejectBtn.addEventListener('pointerdown', (e) => {
+      fleeFromCursor(e.clientX, e.clientY, e);
+    });
+
+    rejectBtn.addEventListener('click', (e) => {
+      fleeFromCursor(e.clientX, e.clientY, e);
+    });
+
+    rejectBtn.addEventListener('keydown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const rect = rejectBtn.getBoundingClientRect();
+      fleeFromCursor(rect.left + rect.width / 2, rect.top + rect.height / 2, e);
+    });
+  }
+
+  if (apologyOverlay && acceptBtn) {
+    acceptBtn.addEventListener('click', () => {
+      apologyOverlay.classList.add('is-hidden');
+      document.body.classList.remove('is-apology-active');
+      startTyping();
+    });
+  } else {
+    startTyping();
+  }
+
+  // 4. スクロール位置に応じたナビゲーションハイライト & トップへ戻るボタン
   const navLinks = document.querySelectorAll('.nav-link');
   const backToTopBtn = document.getElementById('back-to-top');
 
