@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="twitter:card" content="summary">
-    <meta property="og:title" content="あなたのいいところ診断">
-    <meta property="og:description" content="名前を入力すると、あなたのいいところを診断して表示するWebアプリです。">
+    <meta property="og:title" content="KIMのポートフォリオ">
+    <meta property="og:description" content="福岡県福岡育ち、KIMの自己紹介や制作物をまとめたポートフォリオサイトです。">
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -13,45 +13,107 @@
       crossorigin="anonymous"
     >
     <link rel="stylesheet" href="style.css">
-    <title>あなたのいいところ診断</title>
+    <title>KIMのポートフォリオ</title>
   </head>
   <body class="bg-primary-subtle">
     <header>
-      <nav class="navbar bg-primary" data-bs-theme="dark">
-        <div class="container-fluid">
-          <a class="navbar-brand" href="#">あなたのいいところ診断</a>
+      <nav class="navbar navbar-expand-sm bg-primary" data-bs-theme="dark">
+        <div class="container">
+          <a class="navbar-brand" href="#">KIMのポートフォリオ</a>
+          <ul class="navbar-nav ms-auto flex-row gap-3">
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#works">Works</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
         </div>
       </nav>
     </header>
 
     <main class="container pt-5 pb-5">
-      <h1 class="h2 mb-3">あなたのいいところは?</h1>
-      <p class="text-secondary">診断したい名前を入れて下さい。</p>
+      <section class="mb-4">
+        <h1 class="h2 mb-2">KIM</h1>
+        <p class="text-secondary mb-0">
+          福岡県福岡育ち。Web開発やクリエイティブコーディングを学びながら、自分のペースで制作を続けています。
+        </p>
+      </section>
 
-      <div class="row">
-        <div class="col-sm-9 col-lg-6">
-          <div class="input-group mb-3">
-            <input
-              type="text"
-              class="form-control"
-              id="user-name"
-              size="40"
-              maxlength="20"
-              placeholder="例：花子"
-            >
-            <button class="btn btn-primary" id="assessment" type="button">診断する</button>
+      <div class="row g-4">
+        <div class="col-lg-6" id="about">
+          <div class="card portfolio-card h-100">
+            <div class="card-header text-bg-primary">About</div>
+            <div class="card-body">
+              <p class="card-text">
+                福岡県福岡育ち、5月21日生まれのおうし座です。<br>
+                普段はギターやベースを弾くことが好きで、音楽に触れる時間を大切にしています。<br>
+                パニックになると周りが見えず自分中心の思考になってしまうところがありますが、一呼吸おいて状況を整理し、落ち着いて行動できるよう心がけています。
+              </p>
+              <ul class="portfolio-list mt-3 mb-0">
+                <li>ハンドルネーム：KIM</li>
+                <li>出身：福岡県福岡育ち（5月21日生まれ・おうし座）</li>
+                <li>好きなこと：ギター・ベースの演奏</li>
+                <li>意識していること：焦ったときほど一度立ち止まり、周囲に目を向けること</li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="row">
-        <div class="col-lg-9">
-          <div id="result-area"></div>
-          <div id="tweet-area" class="mt-3"></div>
+        <div class="col-lg-6" id="skills">
+          <div class="card portfolio-card h-100">
+            <div class="card-header text-bg-primary">Skills &amp; Learning</div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-bordered portfolio-table mb-0">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Web開発</th>
+                      <td>HTML, CSS, JavaScript, Bootstrap（レスポンシブデザイン・DOM操作）</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">公開・管理ツール</th>
+                      <td>Git, GitHub, GitHub Pages（バージョン管理・Webサイト公開・OGP設定）</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">表現・その他</th>
+                      <td>p5.js / OpenProcessing（クリエイティブコーディング）、情報セキュリティ基礎</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6" id="works">
+          <div class="card portfolio-card h-100">
+            <div class="card-header text-bg-primary">Works</div>
+            <div class="card-body">
+              <p class="card-text">これまでに制作・公開したWebページや作品です。</p>
+              <ul class="portfolio-list mb-0">
+                <li><a href="https://kim253zs.github.io/" target="_blank" rel="noopener noreferrer">GitHub Pages 公開サイト</a></li>
+                <li><a href="https://github.com/kim253zs" target="_blank" rel="noopener noreferrer">GitHub プロフィール（kim253zs）</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6" id="contact">
+          <div class="card portfolio-card h-100">
+            <div class="card-header text-bg-primary">Contact</div>
+            <div class="card-body">
+              <p class="card-text">制作コードや活動記録はこちらからもご覧いただけます。</p>
+              <ul class="portfolio-list mb-0">
+                <li><a href="https://github.com/kim253zs" target="_blank" rel="noopener noreferrer">GitHub（@kim253zs）</a></li>
+                <li><a href="https://openprocessing.org/" target="_blank" rel="noopener noreferrer">OpenProcessing</a></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </main>
 
-    <script src="assessment.js"></script>
+    <footer class="container pb-4 text-center text-secondary small">
+      <p class="mb-0">&copy; 2026 KIM</p>
+    </footer>
   </body>
 </html>
